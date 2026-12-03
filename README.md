@@ -43,15 +43,7 @@ example.nat, *.example.com
 
 Worker 会按请求路径与变量区分点赞和访问统计请求。未设置变量使用默认路径 `/api/like` `/api/visitor-count`。
 
-### 2. 使用PHP做后端
-
-[PHP部署教程](./Backends/PHP/README.md)
-
-### 3. 使用OpenResty后端
-
-[OpenResty部署教程](./Backends/OpenResty/README.md)
-
-### 4. 使用Leancloud做后端
+### 2. 使用Leancloud做后端
 
 使用leancloud储存点赞数据需要提前注册好[**leancloud**账号](https://www.leancloud.com/)，只需要邮箱即可注册，无需绑定信用卡之类的，注册即用（中国大陆版要备案）。注册后获取 Leancloud ID、Key 稍后使用
 
