@@ -4,9 +4,44 @@
 
 ### 1. 使用Cloudflare做后端
 
-[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/2010HCY/Blog-Likes-Backend)
+[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/2010HCY/PageMeter)
 
-点击上方按钮一键部署后端，然后绑定自定义域（自带的workers.dev在中国大陆访问不稳定），部署好后默认路由是`example.com/like`
+点击上方按钮一键部署后端，然后绑定自定义域（自带的workers.dev在中国大陆访问不稳定），部署好后默认路由是`/api/like`。该后端同时包括 [PageMeter](https://github.com/2010HCY/PageMeter) 的访问量统计 API 功能。
+
+部署好后在设置里添加 D1 数据库绑定，然后在数据库控制台输入以下内容初始化数据库
+
+```
+CREATE TABLE IF NOT EXISTS Post (
+    Url TEXT PRIMARY KEY,
+    VisitCount INTEGER NOT NULL DEFAULT 0,
+    VisitorCount INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS Site (
+    Domain TEXT PRIMARY KEY,
+    VisitCount INTEGER NOT NULL DEFAULT 0,
+    VisitorCount INTEGER NOT NULL DEFAULT 0,
+    Likes INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS Likes (
+    Url TEXT PRIMARY KEY,
+    Likes INTEGER NOT NULL DEFAULT 0
+);
+```
+
+如需限制跨域访问，可在 Worker 设置中添加名为 `CORS` 的环境变量。值可用逗号或空格分隔多个域名，也支持 `*.example.com` 形式的通配子域名；设置为 `*` 或不设置该变量时允许所有来源。例如：
+
+```
+example.nat, *.example.com
+```
+
+如需自定义 Worker 的 API 路径，可添加以下环境变量自定义：
+
+| 变量 | 默认值 |
+| ---- | ------ |
+| `LikeAPI` | `/api/like` |
+| `VisitorCountAPI` | `/api/visitor-count` |
+
+Worker 会按请求路径与变量区分点赞和访问统计请求。未设置变量使用默认路径 `/api/like` `/api/visitor-count`。
 
 ### 2. 使用PHP做后端
 
